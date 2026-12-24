@@ -53,20 +53,19 @@ See the Versions section below for the default input set used by each converter 
 
 ## Versions
 
-This repository preserves several versions of the converter to document how the conversion logic evolved over time.
+This repository retains historical standalone converters and now provides an audited December 2026 version.
 
-| Version | Default input set | Notes                                                                                                                      |
-| ------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| v3      | April 1, 2026     | Early implementation using the April 1 MHLW files                                                                          |
-| v4      | April 1, 2026     | Intermediate development version based on the same April 1 source set                                                      |
-| v5      | April 15, 2026    | Updated for the April 15 revision; `_04` continues to use the April 1 file                                                 |
-| v6.2    | May 20, 2026      | Current version; `_04` continues to use the April 1 file. `_06` is recorded as an optional source but is not yet processed |
+| Version | Default source dataset | Notes |
+| ------- | ---------------------- | ----- |
+| v3 | April 1, 2026 | Initial converter |
+| v4 | April 1, 2026 | Intermediate revision |
+| v5 | April 15, 2026 | April 15 update; `_04` remains April 1 |
+| v6.2 | May 20, 2026 | Historical release; `_06` not yet processed |
+| **v7.2.2.1** | **December 4, 2026** | **Current recommended version.** Three-layer family model, audited supplemental `_06` mapping, `app_runtime.json` for the SwiftUI app |
 
-All versions use the 2026 basic-medicine (`kiso`) source file where applicable.
+The December converter uses the December 4 `_01`, `_02`, `_03`, `_05` and `_06` files; `_04` remains the April 1 file. It also uses the 2026 `kiso` file and the configured general-name prescribing masters. The corresponding build identifier is `2026-12-04-v7.2.2.1-standalone`.
 
-Older versions are intentionally retained as part of the development history.
-
-For new use, `mhlw_price_converter_v6_2.py` is the recommended version.
+Historical scripts are retained unchanged for reproducibility. `mhlw_price_converter_v7_2_2_1_standalone.py` is the recommended script for the December dataset.
 
 ## Requirements
 
@@ -82,26 +81,41 @@ pip install -r requirements.txt
 
 ## Usage
 
-Download the required MHLW Excel files and place them in the input directory.
-
-For the current recommended version, v6.2, run:
+Place the official Excel files required by the selected converter in the input directory. The script includes the default December 4, 2026 filenames and the reviewed dosage-form dictionary.
 
 ```bash
-python3 mhlw_price_converter_v6_2.py --input-dir . --output-dir output
+python3 -m pip install -r requirements.txt
+python3 mhlw_price_converter_v7_2_2_1_standalone.py --input-dir . --output-dir output
 ```
 
-The generated JSON files will be written to the specified output directory.
-
-The default input filenames are defined in the script. v6.2 also supports an optional input file configuration:
+For a smaller set of output artifacts, including `master_bundle.json` and `app_runtime.json`:
 
 ```bash
-python3 mhlw_price_converter_v6_2.py --input-dir . --output-dir output --config input_files.json
+python3 mhlw_price_converter_v7_2_2_1_standalone.py --input-dir . --output-dir output --bundle-only
 ```
+
+For release workflows, reject data whose human review has not passed:
+
+```bash
+python3 mhlw_price_converter_v7_2_2_1_standalone.py --input-dir . --output-dir output --require-human-audit-passed
+```
+
+To override source filenames or supply a reviewed audit record, use `--config input_files.json` and `--human-audit human_audit.json`, respectively. See the source file's opening documentation for the configuration schema. **Changing input data is not equivalent to approving a new mapping or updating the fixed build ID.**
+
+### Outputs
+
+The converter generates an app-facing `app_runtime.json` plus the normalized `master_bundle.json`, a human-audit report, a join report and (unless `--bundle-only` is supplied) individual tables such as `price_items.json`, `brand_items.json`, `flags.json`, `price_families.json`, `family_memberships.json`, `display_families.json` and `addon_exclusion_maps.json`.
+
+These are **generated artifacts**, not version-controlled source Excel files. The `output/` directory and source `*.xlsx` files are intentionally excluded by `.gitignore`.
+
+### Supply availability data
+
+`app_runtime.json` contains drug-price and family information; it **does not** itself contain manufacturer-specific shipment status. `supply_runtime.json` is produced by a separate supply-status conversion and reconciliation process. It must use the same master build and must not infer the shipment status of one brand from another brand sharing a unified price code.
+
 ## Known Limitations
 
-The current recommended version, v6.2, has the following known limitations:
-
-- `receipt_code_maps` is currently empty because a reliable receipt-computer code source has not yet been integrated.
-- Temporary exception data such as `_06` is recorded as source metadata but is not processed in v6.2.
-- `aux05_d` is loaded, but its values (`1`, `2`, `3`, `☆`, `★`) are not yet converted into formal flags.
-- Duplicate records in `aux05` are deduplicated by MHLW code using the first record, while duplicate information is preserved in `join_report.json`.
+- `receipt_code_maps.json` cannot be populated with reliable receipt-computer codes without a validated authoritative input.
+- Human-reviewed supplemental brand mappings are specific to the source snapshot and mapping fingerprint. A new `_06` workbook must be reviewed again rather than silently approved.
+- The v7.2.2.1 source currently embeds a **fixed** `BUILD_ID` for the December 4, 2026 dataset. Using `--config` with another month's Excel files does **not** automatically produce a new build identifier. Change the build metadata and revalidate dependent outputs before publishing another date's dataset.
+- `supply_runtime.json` is not generated by the price converter. Manufacturer-specific supply data requires a separate converter, authoritative matching and a compatible master build.
+- The converter and its outputs are aids for data processing, not substitutes for the official MHLW source or manufacturer supply notices.
