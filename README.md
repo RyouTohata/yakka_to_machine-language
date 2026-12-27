@@ -52,16 +52,20 @@ So I made this tool to turn the Excel files into JSON.
 The official files are still the source.
 My JSON files are just for easier use.
 
-### Official MHLW Source
+### Where the Excel Files Come From
 
-The converter uses the official drug price list and related data published by the Ministry of Health, Labour and Welfare (MHLW).
+I get the drug price Excel files from the MHLW website.
 
-The MHLW source page is updated over time as drug price information changes. Therefore, each converter version in this repository identifies its source data by the Excel filenames configured in the script rather than by assuming that the current contents of the MHLW page correspond to that converter version.
+The MHLW changes these files when drug prices change.
+So the files on the website may be different from the ones I used before.
 
-Official source:
+I keep the Excel file names in each version of this tool.
+This helps me know which files I used.
+
+MHLW website:
 https://www.mhlw.go.jp/topics/2026/04/tp20260401-01.html
 
-See the Versions section below for the default input set used by each converter version.
+You can see the dates of the files for each version below.
 
 ## Versions
 
