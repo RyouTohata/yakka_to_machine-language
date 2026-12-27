@@ -37,16 +37,20 @@ I keep the app code in another private repository for now.
 But I want to share this tool.
 It may help other people who use the MHLW Excel files.
 
-## Data Source Policy
+## Where I Get the Data
 
-This project uses primary source data published by the Ministry of Health, Labour and Welfare.
-Since medical DX is being promoted by the MHLW in Japan, 
-I first thought that official data provided by the government would already be organized in a way that would be easier to use.
-In reality, I felt there was still room to reorganize the data into a more practical form for day-to-day work.
-So this project started from a simple idea: 
-if the official data exists, I want to convert it into a form that is easier to reuse and handle.
-This converter is not intended to replace official information. 
-It is only a small tool to help process official data more easily.
+I use Excel files from the Ministry of Health, Labour and Welfare (MHLW).
+These are the official files.
+
+Japan is trying to use more digital tools in health care.
+So I thought the government data would be easy to use.
+But the Excel files were not as easy to use as I had hoped.
+
+I wanted to use the data in my daily work.
+So I made this tool to turn the Excel files into JSON.
+
+The official files are still the source.
+My JSON files are just for easier use.
 
 ### Official MHLW Source
 
