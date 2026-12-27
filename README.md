@@ -14,15 +14,19 @@ I wanted to check drug prices more easily on my iPhone. So I made this small con
 
 This program only makes the data easier to use. It does not replace the official information.
 
-## Why This Converter Exists
+## Why I Made This Tool
 
-In Japan, prescription drugs have several kinds of codes, such as the MHLW code, the YJ code, and the receipt-computer code.
-The list of MHLW codes is publicly available. 
-YJ codes can also be obtained, but in that case, the purpose of use and the place of use must be clearly stated.
-Because of this situation,
-I decided to work mainly with primary source data published by the Ministry of Health, Labour and Welfare. 
-I wanted to prepare a data source that could be processed locally and used as the basis for a standalone workflow.
-This repository is for the Excel-to-JSON converter that organizes official spreadsheet data into a format that is easier to handle in software.
+In Japan, one drug can have more than one code.
+There are MHLW codes, YJ codes, and receipt-computer codes.
+
+The MHLW code list is open to everyone.
+I can also get YJ code data, but I need to say why and where I will use it.
+
+So I chose to work with the Excel files from the MHLW.
+I can get the files and work with them on my own Mac.
+
+This tool makes JSON files from the Excel files.
+I can then use the data in my app.
 
 ## Scope of This Repository
 
