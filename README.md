@@ -1,14 +1,18 @@
 # yakka_to_machine-language
 
-A standalone Excel-to-JSON converter for official Japanese prescription-drug price data published by the Ministry of Health, Labour and Welfare (MHLW).
+This program converts Excel files of Japanese drug prices published by the Ministry of Health, Labour and Welfare (MHLW) into JSON.
 
 ## Project Background
 
-This project grew out of daily work at a dispensing pharmacy in Japan. Drug prices need to be checked regularly, including when handling prescription changes under dispensing rules. Searching through multiple Excel files is inconvenient, particularly when a computer is not readily available.
+I am a pharmacist working at a dispensing pharmacy in Japan.
 
-Japanese drug prices are revised annually, with additional changes and new listings during the year. This converter organizes the official spreadsheets into structured JSON so the data can be searched and reused in lightweight, locally running software.
+I often need to check drug prices at work. Sometimes I need to check the price when a prescription is changed. The official Excel files are useful, but it takes time to find what I need.
 
-The goal is to make primary-source data easier to work with—not to replace the official drug-price list or independently determine reimbursement rules.
+Drug prices change every year. New drugs are also added during the year.
+
+I wanted to check drug prices more easily on my iPhone. So I made this small converter. It changes the official Excel files into JSON files that I can use in my app.
+
+This program only makes the data easier to use. It does not replace the official information.
 
 ## Why This Converter Exists
 
