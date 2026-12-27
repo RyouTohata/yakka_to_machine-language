@@ -28,11 +28,14 @@ I can get the files and work with them on my own Mac.
 This tool makes JSON files from the Excel files.
 I can then use the data in my app.
 
-## Scope of This Repository
+## What Is Here
 
-This public repository contains the data converter only.
-The app itself is being developed separately in a private repository. 
-I chose to keep the application code private for now, while making the converter public because the conversion process itself may still be useful to others who want to work with the official Excel files.
+This repository has only the Excel-to-JSON tool.
+It does not have my iPhone app.
+
+I keep the app code in another private repository for now.
+But I want to share this tool.
+It may help other people who use the MHLW Excel files.
 
 ## Data Source Policy
 
