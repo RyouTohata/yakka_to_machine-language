@@ -69,19 +69,27 @@ You can see the dates of the files for each version below.
 
 ## Versions
 
-This repository retains historical standalone converters and now provides an audited December 2026 version.
+I have made several versions of this tool.
+I keep the old ones here too.
 
-| Version | Default source dataset | Notes |
-| ------- | ---------------------- | ----- |
-| v3 | April 1, 2026 | Initial converter |
-| v4 | April 1, 2026 | Intermediate revision |
-| v5 | April 15, 2026 | April 15 update; `_04` remains April 1 |
-| v6.2 | May 20, 2026 | Historical release; `_06` not yet processed |
-| **v7.2.2.1** | **December 4, 2026** | **Current recommended version.** Three-layer family model, audited supplemental `_06` mapping, `app_runtime.json` for the SwiftUI app |
+| Version | Excel file dates | What changed |
+| ------- | ---------------- | ------------ |
+| v3 | April 1, 2026 | My first version |
+| v4 | April 1, 2026 | I changed some parts of v3 |
+| v5 | April 15, 2026 | I used the April 15 files. The `_04` file is still from April 1 |
+| v6.2 | May 20, 2026 | I used the May 20 files. The `_06` file is listed but not used |
+| **v7.2.2.1** | **December 4, 2026** | **The version I now use.** It has three kinds of drug-name groups. I checked the extra brand names from `_06` by hand. It also makes `app_runtime.json` for my SwiftUI app |
 
-The December converter uses the December 4 `_01`, `_02`, `_03`, `_05` and `_06` files; `_04` remains the April 1 file. It also uses the 2026 `kiso` file and the configured general-name prescribing masters. The corresponding build identifier is `2026-12-04-v7.2.2.1-standalone`.
+For v7.2.2.1, I use the December 4 files `_01`, `_02`, `_03`, `_05`, and `_06`.
+The `_04` file is still from April 1, 2026.
+I also use the 2026 `kiso` file and the general-name prescribing master files set in the script.
 
-Historical scripts are retained unchanged for reproducibility. `mhlw_price_converter_v7_2_2_1_standalone.py` is the recommended script for the December dataset.
+The build ID is `2026-12-04-v7.2.2.1-standalone`.
+
+I keep the old scripts as they were.
+This helps me check how the tool has changed.
+
+For the December data, I use `mhlw_price_converter_v7_2_2_1_standalone.py`.
 
 ## Requirements
 
