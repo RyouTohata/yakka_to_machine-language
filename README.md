@@ -1,7 +1,7 @@
 # yakka_to_machine-language
 
-This tool turns Excel files of Japanese drug prices into JSON.
-The Excel files come from the Ministry of Health, Labour and Welfare (MHLW) in Japan.
+These tools turn Japanese drug price and supply status Excel files into JSON.
+The files come from the Ministry of Health, Labour and Welfare (MHLW) in Japan.
 
 ## Why I Made This Tool
 
@@ -19,13 +19,18 @@ This tool makes the data easier to use. The MHLW files are still the official so
 
 ## What Is Here
 
-This repository has the Excel-to-JSON converter.
+This repository has two Excel-to-JSON converters:
+
+- **Drug prices:** `mhlw_price_converter_v7_2_2_1_standalone.py`
+- **Supply status:** `supply_status_converter_v1_3_2_standalone.py`
+
 My iPhone app is in a separate private repository.
 
 I made the tool for my own work, but I hope it may be useful to other people who use the MHLW Excel files.
 
 In Japan, there are several kinds of drug codes, such as MHLW codes, YJ codes, and receipt-computer codes.
-This converter works mainly with the MHLW data. It does not add a separate YJ code list.
+The drug price converter mainly uses MHLW drug price codes. It does not add a separate YJ code list.
+The supply converter reads the codes given in the public supply status Excel file.
 
 ## Where I Get the Data
 
@@ -33,15 +38,19 @@ I use drug price lists and other Excel files from the MHLW website:
 
 https://www.mhlw.go.jp/topics/2026/04/tp20260401-01.html
 
-The files on this page may change over time.
+The MHLW supply status Excel files are available here:
+
+https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/kouhatu-iyaku/04_00003.html
+
+These files may change over time.
 For this reason, each converter version has its own input file names.
 Please check the file names in the script before running it.
 
 The Excel files are not kept in this repository.
 
-## Versions
+## Drug Price Converter Versions
 
-Older versions are kept here to show how the converter has changed.
+Older versions are kept here to show how the drug price converter has changed.
 
 | Version | Source data | Notes |
 | ------- | ----------- | ----- |
@@ -75,7 +84,7 @@ Install them with:
 python3 -m pip install -r requirements.txt
 ```
 
-## Usage
+## Drug Price Converter Usage
 
 Download the Excel files needed for the version you want to run.
 Put them in one folder. The script looks for its default file names in that folder.
@@ -107,9 +116,9 @@ The script has built-in settings for the December input files and a dosage-form 
 **Changing the input files does not change the build ID or approve new mappings.**
 Check both before making new app data.
 
-## Output Files
+## Drug Price Output Files
 
-The converter writes JSON files to the `output/` folder.
+The drug price converter writes JSON files to the `output/` folder.
 You can choose another folder with `--output-dir`.
 
 ### Main Files
@@ -152,21 +161,23 @@ They hold separate parts of the data in `master_bundle.json`.
 The `output/` folder is not kept in Git.
 The source Excel files are also left out by `.gitignore`.
 
-## Supply Data
+## Supply Status Converter
 
-`app_runtime.json` has drug price data, but not the shipment status for each brand.
+`supply_status_converter_v1_3_2_standalone.py` reads the MHLW supply status Excel file and makes `supply_runtime.json` for the iPhone app.
 
-That data is made by another tool and saved as `supply_runtime.json`.
-It must match the same master data build.
+It needs the `master_bundle.json` and `app_runtime.json` files from the same drug price build.
+It does not change the drug price data.
 
-Some brands share one drug price code.
-This does **not** mean they have the same supply status.
-Supply status must be checked for each brand.
+Some brands share one drug price code, but they may have different supply status.
+The converter keeps supply status for each brand when a safe match can be made.
+It does not give an individual price to a brand found only in the supply list.
+
+See **[Supply Status Converter](SUPPLY_CONVERTER.md)** for the commands, output files, and checks.
 
 ## Known Limitations
 
 - `receipt_code_maps.json` is empty because a checked source for receipt-computer codes has not been added.
 - The extra brand mappings from `_06` have been checked for the December data. New `_06` files need a new review.
 - The build ID in v7.2.2.1 is fixed for the December 4, 2026 data. Using `--config` with newer Excel files does not update it. The build ID and linked output files need to be checked before a new release.
-- This converter does not make `supply_runtime.json`. Supply data needs its own source files and checks.
+- The drug price converter does not make `supply_runtime.json`. Use the separate supply status converter and check that both sets of data match.
 - Please check the MHLW source when you need official drug price information.
