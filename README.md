@@ -69,27 +69,24 @@ You can see the dates of the files for each version below.
 
 ## Versions
 
-I have made several versions of this tool.
-I keep the old ones here too.
+Old versions are kept here to show how the converter has changed.
 
-| Version | Excel file dates | What changed |
-| ------- | ---------------- | ------------ |
-| v3 | April 1, 2026 | My first version |
-| v4 | April 1, 2026 | I changed some parts of v3 |
-| v5 | April 15, 2026 | I used the April 15 files. The `_04` file is still from April 1 |
-| v6.2 | May 20, 2026 | I used the May 20 files. The `_06` file is listed but not used |
-| **v7.2.2.1** | **December 4, 2026** | **The version I now use.** It has three kinds of drug-name groups. I checked the extra brand names from `_06` by hand. It also makes `app_runtime.json` for my SwiftUI app |
+| Version | Source data | Notes |
+| ------- | ----------- | ----- |
+| v3 | April 1, 2026 | First version |
+| v4 | April 1, 2026 | Updated version using the same April 1 files |
+| v5 | April 15, 2026 | April 15 update; `_04` still uses the April 1 file |
+| v6.2 | May 20, 2026 | May 20 update; `_06` is listed but not used |
+| **v7.2.2.1** | **December 4, 2026** | **Current version.** Three-layer family model, checked `_06` brand mapping, and `app_runtime.json` output for the SwiftUI app |
 
-For v7.2.2.1, I use the December 4 files `_01`, `_02`, `_03`, `_05`, and `_06`.
+For v7.2.2.1, the `_01`, `_02`, `_03`, `_05`, and `_06` files are from December 4, 2026.
 The `_04` file is still from April 1, 2026.
-I also use the 2026 `kiso` file and the general-name prescribing master files set in the script.
+The converter also uses the 2026 `kiso` file and the general-name prescribing master files set in the script.
 
-The build ID is `2026-12-04-v7.2.2.1-standalone`.
+Build ID: `2026-12-04-v7.2.2.1-standalone`
 
-I keep the old scripts as they were.
-This helps me check how the tool has changed.
-
-For the December data, I use `mhlw_price_converter_v7_2_2_1_standalone.py`.
+The old scripts are kept as they were.
+For the December data, use `mhlw_price_converter_v7_2_2_1_standalone.py`.
 
 ## Requirements
 
