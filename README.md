@@ -109,18 +109,48 @@ Check both before making new app data.
 
 ## Output Files
 
-The main files are:
+The converter writes JSON files to the `output/` folder.
+You can choose another folder with `--output-dir`.
+
+### Main Files
+
+These four files are made every time, even with `--bundle-only`.
+
+| File | What it is for |
+| ---- | -------------- |
+| `master_bundle.json` | The full set of data in one file. It has drug prices, brand names, name groups, links between the groups, flags, and reports. Use it when you need to check or work with all the data. |
+| `app_runtime.json` | Data made for the iPhone app. It has the drug names, groups, prices, and other fields the app needs for search and display. It is smaller than the full bundle. |
+| `human_audit.json` | A record of the review of drug-name mappings. Check its status before using new mappings. A file being made does not mean the review has passed. |
+| `join_report.json` | A report from putting the Excel data together. It has counts and checks that can help find missing links or other data problems. |
+
+For the iPhone app, use `app_runtime.json`.
+Keep `master_bundle.json` and the reports for checks and later work.
+The app file does **not** include the supply status of each brand.
+
+### Other Files
+
+Without `--bundle-only`, the converter also writes these files.
+They hold separate parts of the data in `master_bundle.json`.
 
 | File | What it contains |
 | ---- | ---------------- |
-| `master_bundle.json` | The full drug price data in one JSON file |
-| `app_runtime.json` | Smaller data made for the iPhone app |
-| `human_audit.json` | The result of the mapping review |
-| `join_report.json` | Notes and checks from joining the source files |
+| `price_items.json` | Drug price records from the MHLW data, grouped by price code. |
+| `brand_items.json` | Individual brand records, with their drug names and makers. |
+| `receipt_code_maps.json` | Links to receipt-computer codes. This is empty for now because no checked source has been added. |
+| `generic_name_maps.json` | Links between drug price records and general names. |
+| `generic_master_items.json` | Names from the general-name prescribing master. |
+| `bio_generic_master_items.json` | Names from the bio general-name prescribing master. |
+| `generic_master_deleted_items.json` | Names listed as deleted in the general-name master data. |
+| `generic_family_registry.json` | The list used to keep track of general-name groups. |
+| `price_families.json` | Groups of drug price records. |
+| `family_memberships.json` | Links between price records and general-name groups. |
+| `display_families.json` | The groups used when showing drugs in the app. |
+| `flags.json` | Marks and other data used to show drug properties. |
+| `addon_exclusion_items.json` | Records read from the `_06` Excel file, kept as their own data. |
+| `addon_exclusion_maps.json` | Links between the `_06` records and drug price records. Unclear links are not treated as certain. |
 
-Without `--bundle-only`, the converter also writes separate JSON tables, such as `price_items.json`, `brand_items.json`, `generic_name_maps.json`, `price_families.json`, `family_memberships.json`, `display_families.json`, `flags.json`, and `addon_exclusion_maps.json`.
-
-The `output/` folder is not kept in Git. The source Excel files are also left out by `.gitignore`.
+The `output/` folder is not kept in Git.
+The source Excel files are also left out by `.gitignore`.
 
 ## Supply Data
 
