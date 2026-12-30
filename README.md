@@ -1,121 +1,172 @@
 # yakka_to_machine-language
-Convert the publicly available primary source data for Japanese medical drug prices into JSON format.
 
+This tool turns Excel files of Japanese drug prices into JSON.
+The Excel files come from the Ministry of Health, Labour and Welfare (MHLW) in Japan.
 
-## Project Background
+## Why I Made This Tool
 
-I am a pharmacist working at a dispensing pharmacy in Japan. 
-In recent years, I have needed to check drug prices more often than before.
-One reason is that I sometimes need to confirm drug prices when handling prescription changes based on dispensing rules. 
-Also, in daily work, I do not always have enough time to sit in front of a computer for a long time. 
-Because of this, I started to want a simple and practical way to prepare drug price data for easier use.
-Drug prices in Japan are revised every year. 
-There can also be revisions during the fiscal year, and new drugs are listed as well.
-So I felt that checking and organizing drug price data has become something I need to do continuously in daily work.
+I am a pharmacist working at a dispensing pharmacy in Japan.
+I often need to check drug prices, sometimes when a prescription is changed.
 
-## Why This Converter Exists
+The MHLW Excel files are useful, but finding what I need can take time.
+I wanted to check the data more easily on my iPhone.
+So I wrote this converter.
 
-In Japan, prescription drugs have several kinds of codes, such as the MHLW code, the YJ code, and the receipt-computer code.
-The list of MHLW codes is publicly available. 
-YJ codes can also be obtained, but in that case, the purpose of use and the place of use must be clearly stated.
-Because of this situation,
-I decided to work mainly with primary source data published by the Ministry of Health, Labour and Welfare. 
-I wanted to prepare a data source that could be processed locally and used as the basis for a standalone workflow.
-This repository is for the Excel-to-JSON converter that organizes official spreadsheet data into a format that is easier to handle in software.
+Drug prices change every year. New drugs are also added during the year.
+I want to keep the data up to date without doing too much work by hand.
 
-## Scope of This Repository
+This tool makes the data easier to use. The MHLW files are still the official source.
 
-This public repository contains the data converter only.
-The app itself is being developed separately in a private repository. 
-I chose to keep the application code private for now, while making the converter public because the conversion process itself may still be useful to others who want to work with the official Excel files.
+## What Is Here
 
-## Data Source Policy
+This repository has the Excel-to-JSON converter.
+My iPhone app is in a separate private repository.
 
-This project uses primary source data published by the Ministry of Health, Labour and Welfare.
-Since medical DX is being promoted by the MHLW in Japan, 
-I first thought that official data provided by the government would already be organized in a way that would be easier to use.
-In reality, I felt there was still room to reorganize the data into a more practical form for day-to-day work.
-So this project started from a simple idea: 
-if the official data exists, I want to convert it into a form that is easier to reuse and handle.
-This converter is not intended to replace official information. 
-It is only a small tool to help process official data more easily.
+I made the tool for my own work, but I hope it may be useful to other people who use the MHLW Excel files.
 
-### Official MHLW Source
+In Japan, there are several kinds of drug codes, such as MHLW codes, YJ codes, and receipt-computer codes.
+This converter works mainly with the MHLW data. It does not add a separate YJ code list.
 
-The converter uses the official drug price list and related data published by the Ministry of Health, Labour and Welfare (MHLW).
+## Where I Get the Data
 
-The MHLW source page is updated over time as drug price information changes. Therefore, each converter version in this repository identifies its source data by the Excel filenames configured in the script rather than by assuming that the current contents of the MHLW page correspond to that converter version.
+I use drug price lists and other Excel files from the MHLW website:
 
-Official source:
 https://www.mhlw.go.jp/topics/2026/04/tp20260401-01.html
 
-See the Versions section below for the default input set used by each converter version.
+The files on this page may change over time.
+For this reason, each converter version has its own input file names.
+Please check the file names in the script before running it.
+
+The Excel files are not kept in this repository.
 
 ## Versions
 
-This repository retains historical standalone converters and now provides an audited December 2026 version.
+Older versions are kept here to show how the converter has changed.
 
-| Version | Default source dataset | Notes |
-| ------- | ---------------------- | ----- |
-| v3 | April 1, 2026 | Initial converter |
-| v4 | April 1, 2026 | Intermediate revision |
-| v5 | April 15, 2026 | April 15 update; `_04` remains April 1 |
-| v6.2 | May 20, 2026 | Historical release; `_06` not yet processed |
-| **v7.2.2.1** | **December 4, 2026** | **Current recommended version.** Three-layer family model, audited supplemental `_06` mapping, `app_runtime.json` for the SwiftUI app |
+| Version | Source data | Notes |
+| ------- | ----------- | ----- |
+| v3 | April 1, 2026 | First version |
+| v4 | April 1, 2026 | Updated version using the same April 1 files |
+| v5 | April 15, 2026 | April 15 update; `_04` still uses the April 1 file |
+| v6.2 | May 20, 2026 | May 20 update; `_06` is listed but not used |
+| **v7.2.2.1** | **December 4, 2026** | **Current version.** Three-layer family model, checked `_06` brand mapping, and `app_runtime.json` for the SwiftUI app |
 
-The December converter uses the December 4 `_01`, `_02`, `_03`, `_05` and `_06` files; `_04` remains the April 1 file. It also uses the 2026 `kiso` file and the configured general-name prescribing masters. The corresponding build identifier is `2026-12-04-v7.2.2.1-standalone`.
+For v7.2.2.1, the `_01`, `_02`, `_03`, `_05`, and `_06` files are from December 4, 2026.
+The `_04` file is from April 1, 2026.
 
-Historical scripts are retained unchanged for reproducibility. `mhlw_price_converter_v7_2_2_1_standalone.py` is the recommended script for the December dataset.
+The converter also uses the 2026 `kiso` file and general-name prescribing master files.
+Their names are set in the script.
+
+Build ID: `2026-12-04-v7.2.2.1-standalone`
+
+For the December data, use `mhlw_price_converter_v7_2_2_1_standalone.py`.
+Older scripts are kept as they were.
 
 ## Requirements
 
-- Python 3
+You need Python 3 and these Python packages:
+
 - pandas
 - openpyxl
 
-Install dependencies with:
+Install them with:
 
 ```bash
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
 ```
 
 ## Usage
 
-Place the official Excel files required by the selected converter in the input directory. The script includes the default December 4, 2026 filenames and the reviewed dosage-form dictionary.
+Download the Excel files needed for the version you want to run.
+Put them in one folder. The script looks for its default file names in that folder.
+
+For v7.2.2.1, run:
 
 ```bash
-python3 -m pip install -r requirements.txt
 python3 mhlw_price_converter_v7_2_2_1_standalone.py --input-dir . --output-dir output
 ```
 
-For a smaller set of output artifacts, including `master_bundle.json` and `app_runtime.json`:
+The JSON files will be written to the `output` folder.
+
+To make only the main bundle, the app data, and the reports:
 
 ```bash
 python3 mhlw_price_converter_v7_2_2_1_standalone.py --input-dir . --output-dir output --bundle-only
 ```
 
-For release workflows, reject data whose human review has not passed:
+To stop the run if the human review has not passed:
 
 ```bash
 python3 mhlw_price_converter_v7_2_2_1_standalone.py --input-dir . --output-dir output --require-human-audit-passed
 ```
 
-To override source filenames or supply a reviewed audit record, use `--config input_files.json` and `--human-audit human_audit.json`, respectively. See the source file's opening documentation for the configuration schema. **Changing input data is not equivalent to approving a new mapping or updating the fixed build ID.**
+You can use `--config input_files.json` to set other input file names.
+You can also use `--human-audit human_audit.json` to give the script a review file.
+The script has built-in settings for the December input files and a dosage-form dictionary.
 
-### Outputs
+**Changing the input files does not change the build ID or approve new mappings.**
+Check both before making new app data.
 
-The converter generates an app-facing `app_runtime.json` plus the normalized `master_bundle.json`, a human-audit report, a join report and (unless `--bundle-only` is supplied) individual tables such as `price_items.json`, `brand_items.json`, `flags.json`, `price_families.json`, `family_memberships.json`, `display_families.json` and `addon_exclusion_maps.json`.
+## Output Files
 
-These are **generated artifacts**, not version-controlled source Excel files. The `output/` directory and source `*.xlsx` files are intentionally excluded by `.gitignore`.
+The converter writes JSON files to the `output/` folder.
+You can choose another folder with `--output-dir`.
 
-### Supply availability data
+### Main Files
 
-`app_runtime.json` contains drug-price and family information; it **does not** itself contain manufacturer-specific shipment status. `supply_runtime.json` is produced by a separate supply-status conversion and reconciliation process. It must use the same master build and must not infer the shipment status of one brand from another brand sharing a unified price code.
+These four files are made every time, even with `--bundle-only`.
+
+| File | What it is for |
+| ---- | -------------- |
+| `master_bundle.json` | The full set of data in one file. It has drug prices, brand names, name groups, links between the groups, flags, and reports. Use it when you need to check or work with all the data. |
+| `app_runtime.json` | Data made for the iPhone app. It has the drug names, groups, prices, and other fields the app needs for search and display. It is smaller than the full bundle. |
+| `human_audit.json` | A record of the review of drug-name mappings. Check its status before using new mappings. A file being made does not mean the review has passed. |
+| `join_report.json` | A report from putting the Excel data together. It has counts and checks that can help find missing links or other data problems. |
+
+For the iPhone app, use `app_runtime.json`.
+Keep `master_bundle.json` and the reports for checks and later work.
+The app file does **not** include the supply status of each brand.
+
+### Other Files
+
+Without `--bundle-only`, the converter also writes these files.
+They hold separate parts of the data in `master_bundle.json`.
+
+| File | What it contains |
+| ---- | ---------------- |
+| `price_items.json` | Drug price records from the MHLW data, grouped by price code. |
+| `brand_items.json` | Individual brand records, with their drug names and makers. |
+| `receipt_code_maps.json` | Links to receipt-computer codes. This is empty for now because no checked source has been added. |
+| `generic_name_maps.json` | Links between drug price records and general names. |
+| `generic_master_items.json` | Names from the general-name prescribing master. |
+| `bio_generic_master_items.json` | Names from the bio general-name prescribing master. |
+| `generic_master_deleted_items.json` | Names listed as deleted in the general-name master data. |
+| `generic_family_registry.json` | The list used to keep track of general-name groups. |
+| `price_families.json` | Groups of drug price records. |
+| `family_memberships.json` | Links between price records and general-name groups. |
+| `display_families.json` | The groups used when showing drugs in the app. |
+| `flags.json` | Marks and other data used to show drug properties. |
+| `addon_exclusion_items.json` | Records read from the `_06` Excel file, kept as their own data. |
+| `addon_exclusion_maps.json` | Links between the `_06` records and drug price records. Unclear links are not treated as certain. |
+
+The `output/` folder is not kept in Git.
+The source Excel files are also left out by `.gitignore`.
+
+## Supply Data
+
+`app_runtime.json` has drug price data, but not the shipment status for each brand.
+
+That data is made by another tool and saved as `supply_runtime.json`.
+It must match the same master data build.
+
+Some brands share one drug price code.
+This does **not** mean they have the same supply status.
+Supply status must be checked for each brand.
 
 ## Known Limitations
 
-- `receipt_code_maps.json` cannot be populated with reliable receipt-computer codes without a validated authoritative input.
-- Human-reviewed supplemental brand mappings are specific to the source snapshot and mapping fingerprint. A new `_06` workbook must be reviewed again rather than silently approved.
-- The v7.2.2.1 source currently embeds a **fixed** `BUILD_ID` for the December 4, 2026 dataset. Using `--config` with another month's Excel files does **not** automatically produce a new build identifier. Change the build metadata and revalidate dependent outputs before publishing another date's dataset.
-- `supply_runtime.json` is not generated by the price converter. Manufacturer-specific supply data requires a separate converter, authoritative matching and a compatible master build.
-- The converter and its outputs are aids for data processing, not substitutes for the official MHLW source or manufacturer supply notices.
+- `receipt_code_maps.json` is empty because a checked source for receipt-computer codes has not been added.
+- The extra brand mappings from `_06` have been checked for the December data. New `_06` files need a new review.
+- The build ID in v7.2.2.1 is fixed for the December 4, 2026 data. Using `--config` with newer Excel files does not update it. The build ID and linked output files need to be checked before a new release.
+- This converter does not make `supply_runtime.json`. Supply data needs its own source files and checks.
+- Please check the MHLW source when you need official drug price information.
